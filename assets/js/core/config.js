@@ -1,15 +1,11 @@
 (function () {
   "use strict";
-  // GitHub Pages project sites are hosted under /<repository>/; production
-  // custom domains are hosted at /. Build every app route from that base.
-  const isProjectPages = /(^|\.)github\.io$/i.test(window.location.hostname)
-    && /^\/Follow_track(?:\/|$)/i.test(window.location.pathname);
-  const appBase = isProjectPages ? "/Follow_track" : "";
-  const appPath = path => appBase + path;
+  // Root-hosted user site: no repository prefix is required.
+  const appPath = path => path;
   window.FollowTrackConfig = Object.freeze({
     supabaseUrl: "https://fhgnnmaftduhmojcehfc.supabase.co",
     supabasePublishableKey: "sb_publishable_xf-ijbxauWk7AScki6madw_4vD_xUZu",
-    appBase,
+    appBase: "",
     dashboardUrl: appPath("/pages/app/dashboard.html"),
     adminUrl: appPath("/pages/admin/index.html"),
     landingUrl: appPath("/index.html"),
